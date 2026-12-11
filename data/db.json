@@ -1,0 +1,93 @@
+{
+  "complaints": [],
+  "wasteRoutes": [
+    {
+      "id": "WR-01",
+      "ward": "Ward 1 - Gandhi Nagar",
+      "vehicleId": "GP-SWM-01",
+      "workerName": "Unassigned",
+      "scheduledTime": "07:00 AM",
+      "actualTime": "Pending",
+      "status": "Pending",
+      "wetWasteKg": 0,
+      "dryWasteKg": 0,
+      "householdsCovered": 0,
+      "totalHouseholds": 180,
+      "lastUpdated": null
+    },
+    {
+      "id": "WR-02",
+      "ward": "Ward 2 - Ambedkar Colony",
+      "vehicleId": "GP-SWM-01",
+      "workerName": "Unassigned",
+      "scheduledTime": "08:30 AM",
+      "actualTime": "Pending",
+      "status": "Pending",
+      "wetWasteKg": 0,
+      "dryWasteKg": 0,
+      "householdsCovered": 0,
+      "totalHouseholds": 155,
+      "lastUpdated": null
+    },
+    {
+      "id": "WR-03",
+      "ward": "Ward 3 - Lake View",
+      "vehicleId": "GP-SWM-02",
+      "workerName": "Unassigned",
+      "scheduledTime": "07:30 AM",
+      "actualTime": "Pending",
+      "status": "Pending",
+      "wetWasteKg": 0,
+      "dryWasteKg": 0,
+      "householdsCovered": 0,
+      "totalHouseholds": 140,
+      "lastUpdated": null
+    },
+    {
+      "id": "WR-04",
+      "ward": "Ward 4 - Market Chowk",
+      "vehicleId": "GP-SWM-03",
+      "workerName": "Unassigned",
+      "scheduledTime": "06:30 AM",
+      "actualTime": "Pending",
+      "status": "Pending",
+      "wetWasteKg": 0,
+      "dryWasteKg": 0,
+      "householdsCovered": 0,
+      "totalHouseholds": 210,
+      "lastUpdated": null
+    },
+    {
+      "id": "WR-05",
+      "ward": "Ward 5 - Kisan Basti",
+      "vehicleId": "GP-SWM-02",
+      "workerName": "Unassigned",
+      "scheduledTime": "09:30 AM",
+      "actualTime": "Pending",
+      "status": "Pending",
+      "wetWasteKg": 0,
+      "dryWasteKg": 0,
+      "householdsCovered": 0,
+      "totalHouseholds": 125,
+      "lastUpdated": null
+    },
+    {
+      "id": "WR-06",
+      "ward": "Ward 6 - Temple Road",
+      "vehicleId": "GP-SWM-03",
+      "workerName": "Unassigned",
+      "scheduledTime": "08:45 AM",
+      "actualTime": "Pending",
+      "status": "Pending",
+      "wetWasteKg": 0,
+      "dryWasteKg": 0,
+      "householdsCovered": 0,
+      "totalHouseholds": 130,
+      "lastUpdated": null
+    }
+  ],
+  "missedPickups": [],
+  "civicIssues": [],
+  "schemes": [],
+  "schemeApplications": []
+}

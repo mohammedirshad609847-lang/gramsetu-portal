@@ -1,0 +1,15 @@
+{
+  "name": "gramsetu-portal",
+  "version": "1.0.0",
+  "description": "GramSetu - Gram Panchayat Admin Web Portal & Citizen API",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

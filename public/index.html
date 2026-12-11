@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramSetu Admin — Panchayat &amp; Official Operations Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- ADMIN LOGIN GATE -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand" style="margin-bottom: 1rem;">
+        <div class="brand-emblem" aria-hidden="true">GS</div>
+        <div>
+          <div class="brand-title" style="color: var(--navy);">GramSetu Admin Console</div>
+          <div class="brand-subtitle" style="color: var(--muted);">Panchayat &amp; Block Officials Only</div>
+        </div>
+      </div>
+      <p class="login-note">
+        This web portal is restricted to Gram Panchayat officials and administrators. Citizens submit complaints, waste alerts, civic issues, and SHG applications via the <strong>GramSetu Android App</strong>.
+      </p>
+      <form id="loginForm" class="form-grid">
+        <div class="field full">
+          <label for="loginEmail">Official Email</label>
+          <input id="loginEmail" name="email" type="email" required value="admin@gramsetu.gov.in" />
+        </div>
+        <div class="field full">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" required value="panchayat123" />
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn btn-primary btn-block">Sign In to Panchayat Console</button>
+        </div>
+      </form>
+      <div class="demo-creds">
+        Demo Official: <code>admin@gramsetu.gov.in</code> / <code>panchayat123</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONSOLE -->
+  <div id="adminApp" class="hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">GS</div>
+          <div>
+            <div class="brand-title">GramSetu — Panchayat Admin Console</div>
+            <div class="brand-subtitle" id="officerBadge">Official Operations Portal</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="refreshBtn" class="btn btn-sm btn-secondary">Sync Citizen App Data</button>
+          <button type="button" id="logoutBtn" class="btn btn-sm btn-outline-light">Sign Out</button>
+        </div>
+      </div>
+
+      <nav class="nav-strip" aria-label="Admin Sections">
+        <div class="container nav-tabs">
+          <button type="button" class="nav-tab active" data-tab="overview">Command Overview</button>
+          <button type="button" class="nav-tab" data-tab="complaints">1. GP Complaints</button>
+          <button type="button" class="nav-tab" data-tab="waste">2. Waste Operations</button>
+          <button type="button" class="nav-tab" data-tab="civic">3. Civic Dispatch</button>
+          <button type="button" class="nav-tab" data-tab="schemes">4. SHG &amp; Schemes Admin</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container main-content">
+      <!-- OVERVIEW TAB -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="hero-card">
+          <div>
+            <span class="eyebrow">Panchayat &amp; Admin Portal</span>
+            <h1>Gram Panchayat Operations &amp; Redressal Console</h1>
+            <p>Manage citizen grievances, monitor ward-wise waste collection vehicles, dispatch crews for potholes, streetlights &amp; drainage, and publish/verify SHG schemes &amp; scholarships submitted from the citizen Android app.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-jump="complaints">Assign Complaints</button>
+              <button type="button" class="btn btn-secondary" data-jump="civic">Dispatch Civic Crews</button>
+              <button type="button" class="btn btn-outline" data-jump="schemes">Review SHG Applications</button>
+            </div>
+          </div>
+          <div class="hero-quick-track">
+            <label for="quickTrackInput">Quick Record Lookup</label>
+            <div class="quick-track-row">
+              <input id="quickTrackInput" type="text" placeholder="Enter ID (e.g. GP-2026-1001 or CIV-2026-201)" />
+              <button type="button" id="quickTrackBtn" class="btn btn-primary">Lookup</button>
+            </div>
+            <div id="quickTrackResult" class="quick-track-result"></div>
+          </div>
+        </div>
+
+        <div id="overviewStats" class="kpi-grid"></div>
+
+        <div class="overview-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Pending Citizen Submissions</h2>
+              <button type="button" class="link-btn" data-jump="complaints">Manage All</button>
+            </div>
+            <div id="overviewRecentIssues" class="stack-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Today's Waste Collection Snapshot</h2>
+              <button type="button" class="link-btn" data-jump="waste">Operations</button>
+            </div>
+            <div id="overviewWasteSummary" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. GP COMPLAINTS ADMIN -->
+      <section id="tab-complaints" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Gram Panchayat Grievance Administration</h2>
+            <p>Review complaints submitted by citizens on the mobile app, assign Ward Officers, and update resolution status.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header wrap">
+            <h3>All Citizen Grievances</h3>
+            <div class="filter-row">
+              <input id="compSearch" type="search" placeholder="Search ID, ward, or keyword..." />
+              <select id="compStatusFilter">
+                <option value="">All Statuses</option>
+                <option>Submitted</option>
+                <option>Assigned</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div id="complaintsList" class="record-list"></div>
+        </div>
+      </section>
+
+      <!-- 2. WASTE OPERATIONS ADMIN -->
+      <section id="tab-waste" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Public Waste Collection Operations</h2>
+            <p>Update daily ward-wise collection logs, wet/dry waste weights, and resolve citizen missed-pickup alerts.</p>
+          </div>
+        </div>
+
+        <div id="wasteSummaryBar" class="kpi-grid compact"></div>
+
+        <div class="two-col-layout">
+          <div class="card">
+            <div class="card-header">
+              <h3>Ward Collection Routes</h3>
+            </div>
+            <div id="wasteRoutesGrid" class="waste-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Citizen Missed Pickup Alerts</h3>
+            </div>
+            <div id="missedPickupsList" class="record-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CIVIC ISSUES DISPATCH ADMIN -->
+      <section id="tab-civic" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Civic Issues Dispatch &amp; Repair Monitor</h2>
+            <p>Assign field crews and track repair stages for potholes, streetlight failures, and drainage problems.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header wrap">
+            <h3>Reported Civic Infrastructure Issues</h3>
+            <div class="filter-row">
+              <select id="civTypeFilter">
+                <option value="">All Issue Types</option>
+                <option>Pothole</option>
+                <option>Streetlight Failure</option>
+                <option>Drainage Problem</option>
+                <option>Culvert / Footpath Damage</option>
+              </select>
+              <select id="civStatusFilter">
+                <option value="">All Stages</option>
+                <option>Reported</option>
+                <option>Inspected</option>
+                <option>Work Order Issued</option>
+                <option>Fixed</option>
+              </select>
+            </div>
+          </div>
+          <div id="civicList" class="record-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. SHG & SCHOLARSHIPS ADMIN -->
+      <section id="tab-schemes" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>SHG Schemes &amp; Scholarship Administration</h2>
+            <p>Publish new welfare schemes/scholarships for the citizen Android app and verify/approve SHG applications.</p>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="card form-card">
+            <h3>Publish New Scheme / Scholarship</h3>
+            <form id="publishSchemeForm" class="form-grid">
+              <div class="field full">
+                <label for="schTitle">Scheme / Scholarship Title *</label>
+                <input id="schTitle" name="title" required placeholder="e.g. Solar Pump Subsidy for Women SHGs" />
+              </div>
+              <div class="field">
+                <label for="schCategory">Category *</label>
+                <select id="schCategory" name="category" required>
+                  <option>SHG Business &amp; Credit</option>
+                  <option>Scholarships</option>
+                  <option>Skill Training</option>
+                  <option>Agriculture &amp; Livelihood</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="schProvider">Department / Provider *</label>
+                <input id="schProvider" name="provider" required placeholder="e.g. State Rural Livelihood Mission" />
+              </div>
+              <div class="field">
+                <label for="schBenefit">Benefit / Grant Amount *</label>
+                <input id="schBenefit" name="benefit" required placeholder="e.g. Rs. 50,000 grant" />
+              </div>
+              <div class="field">
+                <label for="schDeadline">Application Deadline</label>
+                <input id="schDeadline" name="deadline" placeholder="e.g. 2027-02-28 or Rolling" />
+              </div>
+              <div class="field full">
+                <label for="schEligibility">Eligibility Criteria *</label>
+                <textarea id="schEligibility" name="eligibility" rows="2" required placeholder="Who can apply..."></textarea>
+              </div>
+              <div class="field full">
+                <label for="schDocs">Required Documents</label>
+                <input id="schDocs" name="documents" placeholder="e.g. SHG Card, Aadhaar, Bank Passbook" />
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary btn-block">Publish Scheme</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>SHG &amp; Scholarship Applications Queue</h3>
+            </div>
+            <div id="applicationsList" class="record-list"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.25rem;">
+          <div class="card-header wrap">
+            <h3>Active Schemes Directory</h3>
+            <div class="filter-row">
+              <input id="schemeSearch" type="search" placeholder="Search schemes..." />
+              <select id="schemeCategoryFilter">
+                <option value="">All Categories</option>
+                <option>SHG Business &amp; Credit</option>
+                <option>Scholarships</option>
+                <option>Skill Training</option>
+                <option>Agriculture &amp; Livelihood</option>
+              </select>
+            </div>
+          </div>
+          <div id="schemesGrid" class="schemes-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Official Update Modal -->
+  <div id="officialModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalCloseBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Update Record</h3>
+        <button type="button" id="modalCloseBtn" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <form id="officialModalForm" class="form-grid"></form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
